@@ -408,13 +408,13 @@ function openLesson(key) {
     navigateTo('lessonDetails');
 }
 
-function showImage(path) {
+function showImage(path, title = '') {
     const popup = document.createElement('div');
     popup.className = 'popup active';
     popup.innerHTML = `
         <div class="popup-content">
-            <button class="popup-close" onclick="this.parentElement.parentElement.remove()">✖</button>
-            <img class="popup-img" src="${path}" onerror="alert('خطأ في تحميل الصورة')">
+            <button class="popup-close" onclick="this.parentElement.parentElement.remove()" aria-label="إغلاق">✖</button>
+            <img class="popup-img" src="${path}" alt="${sanitizeHTML(title)}" onerror="alert('خطأ في تحميل الصورة')">
         </div>
     `;
     document.body.appendChild(popup);
