@@ -135,6 +135,7 @@ async function onSignedIn(user, isNew, silent) {
     document.getElementById('authCodeConfirm').value = '';
     updateGameSlide();
     if (typeof initTeacher === 'function') initTeacher();
+    document.getElementById('changeCodeNavItem').style.display = 'flex';
 
     if (silent) {
         navigateTo('dashboard');
@@ -147,7 +148,7 @@ async function onSignedIn(user, isNew, silent) {
         <div class="feedback-card">
             <div class="feedback-icon">${isNew ? '🎊' : '🎉'}</div>
             <div class="feedback-title success">${isNew ? 'مرحباً' : 'مرحباً بعودتك'} ${sanitizeHTML(name)}!</div>
-            <div class="feedback-msg">${isNew ? 'نتمنى لك تجربة تعليمية ممتعة 🌟' : 'سعداء بعودتك إلى المنصة 🌟'}</div>
+            <div class="feedback-msg">${isNew ? 'نتمنى لك تجربة تعليمية ممتعة 🌟<br>📝 اكتب اسم المستخدم والكود في دفترك حتى لا تنساهما' : 'سعداء بعودتك إلى المنصة 🌟'}</div>
         </div>
     `;
     overlay.classList.add('active');
@@ -155,7 +156,7 @@ async function onSignedIn(user, isNew, silent) {
         overlay.classList.remove('active');
         navigateTo('dashboard');
         setTimeout(() => initCardRotation(), 200);
-    }, 2000);
+    }, isNew ? 3500 : 2000);
 }
 
 function resetAuthScreen() {
@@ -168,6 +169,10 @@ function resetAuthScreen() {
     document.getElementById('userNameDisplay').style.display = 'none';
     gameState.playerName = 'Player';
     if (typeof hideTeacher === 'function') hideTeacher();
+    document.getElementById('changeCodeNavItem').style.display = 'none';
+    closeChangeCode();
+    document.getElementById('showCodeToggle').checked = false;
+    toggleCodeVisibility(false);
     setAuthMode('login');
     closeSidebar();
     window.scrollTo(0, 0);
@@ -299,4 +304,55 @@ async function logActivity(section, detail, result) {
         });
         if (res.error) console.log('activity error', res.error.message);
     } catch (e) { console.log('activity error', e); }
+}
+
+// ---------- 5. إظهار الكود وتغييره ----------
+function toggleCodeVisibility(show) {
+    ['authCode', 'authCodeConfirm'].forEach(id => { document.getElementById(id).type = show ? 'text' : 'password'; });
+}
+
+function openChangeCode() {
+    if (!authUserId) return;
+    closeSidebar();
+    document.getElementById('newCode1').value = '';
+    document.getElementById('newCode2').value = '';
+    document.getElementById('changeCodeMsg').textContent = '';
+    document.getElementById('changeCodeBtn').disabled = false;
+    document.getElementById('changeCodeModal').style.display = 'flex';
+}
+
+function closeChangeCode() {
+    const m = document.getElementById('changeCodeModal');
+    if (m) m.style.display = 'none';
+}
+
+function setChangeCodeMsg(text, ok) {
+    const el = document.getElementById('changeCodeMsg');
+    el.style.color = ok ? '#10b981' : '#ef4444';
+    el.textContent = text;
+}
+
+async function submitChangeCode() {
+    const c1 = document.getElementById('newCode1').value;
+    const c2 = document.getElementById('newCode2').value;
+    if (!sb || !authUserId) return;
+    if (c1.length < MIN_CODE_LENGTH) { setChangeCodeMsg('الكود الجديد 6 أحرف على الأقل', false); return; }
+    if (c1 !== c2) { setChangeCodeMsg('⚠️ الكودان غير متطابقين', false); return; }
+    const btn = document.getElementById('changeCodeBtn');
+    btn.disabled = true;
+    setChangeCodeMsg('⏳ لحظة...', true);
+    try {
+        const r = await sb.auth.updateUser({ password: c1 });
+        if (r.error) {
+            const code = r.error.code || '';
+            setChangeCodeMsg(code === 'same_password' ? '⚠️ هذا هو كودك الحالي، اختر كودًا مختلفًا' : '⚠️ تعذّر تغيير الكود، حاول مجددًا', false);
+            btn.disabled = false;
+            return;
+        }
+        setChangeCodeMsg('✅ تم تغيير الكود. استعمله عند دخولك القادم', true);
+        setTimeout(closeChangeCode, 2200);
+    } catch (e) {
+        setChangeCodeMsg('📡 لا يوجد اتصال بالإنترنت', false);
+        btn.disabled = false;
+    }
 }
