@@ -134,6 +134,7 @@ async function onSignedIn(user, isNew, silent) {
     document.getElementById('authCode').value = '';
     document.getElementById('authCodeConfirm').value = '';
     updateGameSlide();
+    if (typeof initTeacher === 'function') initTeacher();
 
     if (silent) {
         navigateTo('dashboard');
@@ -166,6 +167,7 @@ function resetAuthScreen() {
     document.getElementById('authCodeConfirm').value = '';
     document.getElementById('userNameDisplay').style.display = 'none';
     gameState.playerName = 'Player';
+    if (typeof hideTeacher === 'function') hideTeacher();
     setAuthMode('login');
     closeSidebar();
     window.scrollTo(0, 0);

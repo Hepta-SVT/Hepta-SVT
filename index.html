@@ -59,6 +59,9 @@
     <div class="sidebar-item" onclick="navigateTo('videos')">
         <span>🎥</span><span>فيديوهات تعليمية</span>
     </div>
+    <div class="sidebar-item" id="teacherNavItem" onclick="navigateTo('teacherDashboard')" style="display:none;">
+        <span>👨‍🏫</span><span>لوحة الأستاذ</span>
+    </div>
     <div class="sidebar-item" onclick="logout()" style="margin-top:auto;background:rgba(239,68,68,0.1);border:2px solid rgba(239,68,68,0.3);border-radius:12px;transition:all 0.3s;" onmouseover="this.style.background='rgba(239,68,68,0.2)';this.style.borderColor='rgba(239,68,68,0.5)'" onmouseout="this.style.background='rgba(239,68,68,0.1)';this.style.borderColor='rgba(239,68,68,0.3)'">
         <span style="font-size:20px;">🚪</span>
         <span style="color:rgba(239,68,68,0.9);font-weight:700;">تسجيل الخروج</span>
@@ -617,6 +620,20 @@
     </div>
 </section>
 
+<section id="teacherDashboard" class="page">
+    <button class="back-btn" onclick="navigateTo('dashboard')">→ الرجوع</button>
+    <div style="max-width:900px;margin:0 auto;">
+        <div id="teacherMain">
+            <h2 style="font-size:28px;font-weight:800;margin-bottom:20px;text-align:center;">👨‍🏫 لوحة الأستاذ</h2>
+            <div id="teacherStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px;"></div>
+            <input type="text" id="teacherSearch" placeholder="🔍 ابحث عن تلميذ..." oninput="renderTeacherList()" autocomplete="off"
+                   style="width:100%;padding:14px 18px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--white);font-size:16px;font-family:'Cairo',sans-serif;margin-bottom:16px;">
+            <div id="teacherList"></div>
+        </div>
+        <div id="teacherDetail" style="display:none;"></div>
+    </div>
+</section>
+
 </main>
 
 <!-- Feedback Overlay (Game + Quiz shared) -->
@@ -626,6 +643,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/teacher.js"></script>
 <script src="js/app.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/game.js"></script>
