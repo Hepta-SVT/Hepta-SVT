@@ -165,5 +165,6 @@ async function resetStudentCode(id) {
     }
     out.innerHTML = `<div style="margin-top:14px;padding:16px;border-radius:12px;background:rgba(16,185,129,0.1);border:2px solid rgba(16,185,129,0.3);text-align:center;">
         <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:8px;">الكود الجديد (أعطه للتلميذ، ولن يظهر مرة أخرى):</div>
-        <div id="newCodeValue" dir="ltr" style="font-size:30px;font-weight:800;letter-spacing:3px;color:#10b981;">${tEsc(code)}</div></div>`;
+        <div id="newCodeValue" dir="ltr" style="font-size:30px;font-weight:800;letter-spacing:3px;color:#10b981;">${tEsc(code)}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:10px;">انصح التلميذ بتغييره إلى كود يتذكره من القائمة: «تغيير الكود السري».</div></div>`;
 }
