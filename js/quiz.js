@@ -583,6 +583,7 @@ function finishQuiz() {
     const savedScore = localStorage.getItem(`quiz_${currentQuizLevel}_best`) || 0;
     if (quizCorrect > savedScore) localStorage.setItem(`quiz_${currentQuizLevel}_best`, quizCorrect);
     if (passed && nextLevel) localStorage.setItem(`quiz_${nextLevel}_unlocked`, 'true');
+    if (typeof schedulePush === 'function') schedulePush();
 
     trackActivity('Tests de connaissances', currentQuizLevel, `${quizCorrect}/${totalQuestions} - ${passed ? 'Réussi' : 'Échoué'}`);
     showQuizResultPopup(passed, quizCorrect, totalQuestions, requiredScore, nextLevel, nextLevelName);

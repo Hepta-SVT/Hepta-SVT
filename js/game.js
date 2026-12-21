@@ -290,16 +290,7 @@ function completeLevel() {
     trackActivity('Jeux éducatifs', `Niveau ${gameState.currentLevel + 1}`,
         `${gameState.correctAnswers}/10 - ${gameState.points}pts - ${mins}:${secs.toString().padStart(2,'0')}`);
 
-    const leaderboard = loadLeaderboard();
-    leaderboard.push({
-        name: gameState.playerName,
-        level: gameState.currentLevel + 1,
-        points: gameState.points,
-        time: elapsed,
-        date: Date.now()
-    });
-    leaderboard.sort((a, b) => b.points !== a.points ? b.points - a.points : a.time - b.time);
-    saveLeaderboard(leaderboard.slice(0, 100));
+    submitScore(gameState.currentLevel + 1, gameState.points, elapsed);
 
     const overlay = document.getElementById('feedback');
 
@@ -354,9 +345,15 @@ function backToLevels() {
 }
 
 // ---------- 10. لائحة المتصدرين ----------
-function showLeaderboard() {
-    const leaderboard = loadLeaderboard();
+async function showLeaderboard() {
+    navigateTo('leaderboardScreen');
     const list = document.getElementById('leaderboardList');
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray);">⏳ جارٍ التحميل...</div>';
+    const leaderboard = await fetchLeaderboard();
+    if (leaderboard === null) {
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray);">⚠️ تعذّر تحميل اللائحة<br><span style="font-size:14px;opacity:0.7;">تحقق من الاتصال بالإنترنت وأعد المحاولة</span></div>';
+        return;
+    }
     list.innerHTML = '';
 
     if (leaderboard.length === 0) {
@@ -399,7 +396,6 @@ function showLeaderboard() {
             });
         });
     }
-    navigateTo('leaderboardScreen');
 }
 
 // ---------- 11. المؤثرات الصوتية ----------
