@@ -189,6 +189,7 @@ function navigateTo(page) {
 
     if (page === 'levelsScreen') renderLevels();
     if (page === 'knowledgeTests' || page === 'quizRelation') updateQuizLocks();
+    if (page === 'teacherDashboard' && typeof loadTeacherDashboard === 'function') loadTeacherDashboard();
 
     if (page === 'dashboard') {
         setTimeout(() => initCardRotation(), 100);
