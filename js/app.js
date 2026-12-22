@@ -18,30 +18,8 @@ function isValidName(name) {
     return /^[\u0600-\u06FFa-zA-ZÀ-ÿ\s'-]{2,20}$/.test(name);
 }
 
-// ---------- 1. تتبع Google Sheets ----------
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxVf8ZqJQ7wQ3Ny9mXzJ8KqP4vH5L6tM2nR/exec';
-
-function sendToSheet(data) {
-    try {
-        fetch(SHEET_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-    } catch(e) {
-        console.log('Tracking error:', e);
-    }
-}
-
+// ---------- 1. تتبع النشاط (يُحفظ في Supabase عبر js/auth.js) ----------
 function trackActivity(section, level = '', result = '') {
-    const now = new Date();
-    const date = now.toLocaleDateString('ar-MA');
-    const time = now.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
-    sendToSheet({
-        name: gameState.playerName || 'Invité',
-        date, time, section, level, result
-    });
     if (typeof logActivity === 'function') logActivity(section, level, result);
 }
 
