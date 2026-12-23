@@ -123,6 +123,7 @@ function goToCard(index) {
 }
 
 function startCardRotation() {
+    if (!document.querySelector('.carousel-slide')) return;
     cardRotationTimer = setInterval(() => { nextCard(); }, 3000);
 }
 
@@ -168,6 +169,7 @@ function navigateTo(page) {
     if (page === 'levelsScreen') renderLevels();
     if (page === 'knowledgeTests' || page === 'quizRelation') updateQuizLocks();
     if (page === 'teacherDashboard' && typeof loadTeacherDashboard === 'function') loadTeacherDashboard();
+    if (page === 'dashboard' && typeof renderDashboard === 'function') { catalogCtx.unit = null; renderDashboard(); }
 
     if (page === 'dashboard') {
         setTimeout(() => initCardRotation(), 100);

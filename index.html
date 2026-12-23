@@ -44,17 +44,20 @@
     <div class="sidebar-item active" onclick="navigateTo('dashboard')">
         <span>🏠</span><span>الصفحة الرئيسية</span>
     </div>
-    <div class="sidebar-item" onclick="navigateTo('lessons')">
-        <span>📚</span><span>الدروس</span>
+    <div class="sidebar-item" onclick="openLevel('1apic')">
+        <span>🌱</span><span>السنة الأولى (1APIC)</span>
     </div>
-    <div class="sidebar-item" onclick="navigateTo('tests')">
-        <span>✍️</span><span>اختبر نفسك</span>
+    <div class="sidebar-item" onclick="openLevel('2apic')">
+        <span>🌋</span><span>السنة الثانية (2APIC)</span>
+    </div>
+    <div class="sidebar-item" onclick="openLevel('3apic')">
+        <span>🧬</span><span>السنة الثالثة (3APIC)</span>
+    </div>
+    <div class="sidebar-item" onclick="_lbFrom='home';showLeaderboard()">
+        <span>🏆</span><span>لائحة المتصدرين</span>
     </div>
     <div class="sidebar-item" onclick="navigateTo('laboratory')">
         <span>🧪</span><span>المختبر</span>
-    </div>
-    <div class="sidebar-item" onclick="navigateTo('exercises')">
-        <span>📝</span><span>تمارين</span>
     </div>
     <div class="sidebar-item" onclick="navigateTo('videos')">
         <span>🎥</span><span>فيديوهات تعليمية</span>
@@ -145,169 +148,40 @@
         <h1 style="font-size:48px;font-weight:900;margin:0 0 10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Hepta-SVT</h1>
         <p style="font-size:16px;color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto;">منصة خاصة بمادة علوم الحياة والأرض</p>
     </div>
-    
-    <div style="position:relative;max-width:650px;margin:0 auto;">
-        <div style="position:relative;min-height:480px;">
-            
-            <!-- Card 1: ملخصات -->
-            <div class="carousel-slide" style="position:absolute;width:100%;opacity:1;visibility:visible;z-index:2;transition:opacity 0.6s ease;padding:45px;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(37,99,235,0.05));border:2px solid rgba(59,130,246,0.3);border-radius:20px;text-align:center;">
-                <div style="width:90px;height:90px;background:linear-gradient(135deg,#3b82f6,#2563eb);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 30px;box-shadow:0 10px 30px rgba(59,130,246,0.3);">📚</div>
-                <h3 style="font-size:32px;font-weight:800;margin-bottom:18px;color:white;">ملخصات الدروس</h3>
-                <p style="font-size:17px;line-height:1.9;color:rgba(255,255,255,0.85);margin-bottom:30px;">استكشف ملخصات شاملة ومفصلة<br>لجميع دروس المنهج</p>
-                <div style="padding:18px;background:rgba(0,0,0,0.25);border-radius:14px;margin-bottom:25px;">
-                    <span style="font-size:16px;color:rgba(255,255,255,0.8);">📖 3 دروس متاحة</span>
-                </div>
-                <button onclick="navigateTo('lessons')" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;font-weight:700;border-radius:14px;">شاهد الملخصات →</button>
-            </div>
-            
-            <!-- Card 2: الاختبارات -->
-            <div class="carousel-slide" style="position:absolute;width:100%;opacity:0;visibility:hidden;z-index:1;transition:opacity 0.6s ease;padding:45px;background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(5,150,105,0.05));border:2px solid rgba(16,185,129,0.3);border-radius:20px;text-align:center;">
-                <div style="width:90px;height:90px;background:linear-gradient(135deg,#10b981,#059669);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 30px;box-shadow:0 10px 30px rgba(16,185,129,0.3);">✍️</div>
-                <h3 style="font-size:32px;font-weight:800;margin-bottom:18px;color:white;">اختبر تمكنك</h3>
-                <p style="font-size:17px;line-height:1.9;color:rgba(255,255,255,0.85);margin-bottom:30px;">اختبارات معرفية ومهارية<br>لقياس مستواك الحقيقي</p>
-                <div style="padding:18px;background:rgba(0,0,0,0.25);border-radius:14px;margin-bottom:25px;">
-                    <span style="font-size:16px;color:rgba(255,255,255,0.8);">📊 اختبارات متنوعة</span>
-                </div>
-                <button onclick="navigateTo('tests')" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#10b981,#059669);border-radius:14px;">ابدأ الاختبار →</button>
-            </div>
-            
-            <!-- Card 3: الألعاب -->
-            <div class="carousel-slide" style="position:absolute;width:100%;opacity:0;visibility:hidden;z-index:1;transition:opacity 0.6s ease;padding:45px;background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(234,88,12,0.05));border:2px solid rgba(249,115,22,0.3);border-radius:20px;text-align:center;">
-                <div style="width:90px;height:90px;background:linear-gradient(135deg,#f97316,#ea580c);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 30px;box-shadow:0 10px 30px rgba(249,115,22,0.3);">🎮</div>
-                <h3 style="font-size:32px;font-weight:800;margin-bottom:18px;color:white;">ألعاب تربوية</h3>
-                <p style="font-size:17px;line-height:1.9;color:rgba(255,255,255,0.85);margin-bottom:30px;" id="gameSlideText">العب الآن وحسّن ترتيبك<br>تعلم بطريقة ممتعة وتفاعلية</p>
-                <div style="padding:18px;background:rgba(0,0,0,0.25);border-radius:14px;margin-bottom:25px;">
-                    <span style="font-size:16px;color:rgba(255,255,255,0.8);" id="gameSlideStatus">🏆 تنافس مع الآخرين</span>
-                </div>
-                <button onclick="navigateTo('levelsScreen')" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#f97316,#ea580c);border-radius:14px;">العب الآن →</button>
-            </div>
-            
-            <!-- Card 4: التجارب -->
-            <div class="carousel-slide" style="position:absolute;width:100%;opacity:0;visibility:hidden;z-index:1;transition:opacity 0.6s ease;padding:45px;background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(219,39,119,0.05));border:2px solid rgba(236,72,153,0.3);border-radius:20px;text-align:center;">
-                <div style="width:90px;height:90px;background:linear-gradient(135deg,#ec4899,#db2777);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 30px;box-shadow:0 10px 30px rgba(236,72,153,0.3);">🔬</div>
-                <h3 style="font-size:32px;font-weight:800;margin-bottom:18px;color:white;">تجارب تفاعلية</h3>
-                <p style="font-size:17px;line-height:1.9;color:rgba(255,255,255,0.85);margin-bottom:30px;">اجعل الدرس أكثر متعة<br>من خلال تجارب علمية تفاعلية</p>
-                <div style="padding:18px;background:rgba(0,0,0,0.25);border-radius:14px;margin-bottom:25px;">
-                    <span style="font-size:16px;color:rgba(255,255,255,0.8);">🧪 تجارب مذهلة</span>
-                </div>
-                <button onclick="navigateTo('laboratory')" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#ec4899,#db2777);border-radius:14px;">استكشف التجارب →</button>
-            </div>
-            
-            <!-- Card 5: الجديد -->
-            <div class="carousel-slide" style="position:absolute;width:100%;opacity:0;visibility:hidden;z-index:1;transition:opacity 0.6s ease;padding:45px;background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(147,51,234,0.05));border:2px solid rgba(168,85,247,0.3);border-radius:20px;text-align:center;">
-                <div style="width:90px;height:90px;background:linear-gradient(135deg,#a855f7,#9333ea);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 30px;box-shadow:0 10px 30px rgba(168,85,247,0.3);">⭐</div>
-                <h3 style="font-size:32px;font-weight:800;margin-bottom:18px;color:white;">جديد المنصة</h3>
-                <p style="font-size:17px;line-height:1.9;color:rgba(255,255,255,0.85);margin-bottom:30px;">أكثر من 35 ملف PDF تمارين<br>وامتحانات جهوية متاحة الآن!</p>
-                <div style="padding:18px;background:rgba(0,0,0,0.25);border-radius:14px;margin-bottom:25px;">
-                    <span style="font-size:16px;color:rgba(255,255,255,0.8);">🆕 تم الإضافة اليوم</span>
-                </div>
-                <button onclick="navigateTo('exercises')" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#a855f7,#9333ea);border-radius:14px;">استكشف الآن →</button>
-            </div>
+
+    <h2 style="margin-bottom:25px;font-size:28px;text-align:center;">🎓 اختر مستواك الدراسي</h2>
+    <div class="cards-grid" id="levelCards"></div>
+
+    <h3 class="section-title" style="text-align:center;">⚡ وصول سريع</h3>
+    <div class="cards-grid">
+        <div class="card" onclick="_lbFrom='home';showLeaderboard()">
+            <div class="card-icon">🏆</div><h3 class="card-title">لائحة المتصدرين</h3>
+            <p class="card-description">تنافس مع التلاميذ في الألعاب التربوية</p>
         </div>
-        
-        <!-- Dots -->
-        <div style="display:flex;justify-content:center;gap:12px;margin-top:35px;">
-            <div class="carousel-dot" onclick="goToCard(0)" style="width:14px;height:14px;border-radius:50%;background:var(--primary);cursor:pointer;transition:all 0.3s;transform:scale(1.3);"></div>
-            <div class="carousel-dot" onclick="goToCard(1)" style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;"></div>
-            <div class="carousel-dot" onclick="goToCard(2)" style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;"></div>
-            <div class="carousel-dot" onclick="goToCard(3)" style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;"></div>
-            <div class="carousel-dot" onclick="goToCard(4)" style="width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;"></div>
+        <div class="card" onclick="navigateTo('laboratory')">
+            <div class="card-icon">🧪</div><h3 class="card-title">المختبر الافتراضي</h3>
+            <p class="card-description">تجارب تفاعلية • قريباً</p>
+        </div>
+        <div class="card" onclick="navigateTo('videos')">
+            <div class="card-icon">🎥</div><h3 class="card-title">فيديوهات تعليمية</h3>
+            <p class="card-description">مكتبة الفيديوهات • قريباً</p>
         </div>
     </div>
 </section>
 
-<!-- 3. Lessons -->
-<section id="lessons" class="page">
-    <h2 style="margin-bottom:25px;font-size:28px;">📚 الدروس المتاحة</h2>
-    <div class="cards-grid">
-        <div class="card" onclick="openLesson('nervous')">
-            <div class="card-icon">🧠</div>
-            <h3 class="card-title">Le système nerveux</h3>
-            <p class="card-description">دراسة شاملة للجهاز العصبي</p>
-        </div>
-        <div class="card" onclick="openLesson('muscular')">
-            <div class="card-icon">💪</div>
-            <h3 class="card-title">Le système musculaire</h3>
-            <p class="card-description">تعرف على دور العضلات</p>
-        </div>
-        <div class="card" onclick="showImage('assets/images/microbes.jpg', 'Les microbes')">
-            <div class="card-icon">🦠</div>
-            <h3 class="card-title">Les microbes</h3>
-            <p class="card-description">عالم الكائنات الدقيقة</p>
-        </div>
-        <div class="card locked" onclick="alert('🔒 هذا الدرس غير متاح حالياً\n\nسيتم فتحه قريباً!');" style="opacity:0.5;filter:grayscale(0.7);cursor:pointer;position:relative;">
-            <div class="card-icon">🛡️</div>
-            <h3 class="card-title">Le système immunitaire</h3>
-            <p class="card-description">المناعة الطبيعية والمكتسبة</p>
-            <div style="position:absolute;top:15px;right:15px;font-size:24px;">🔒</div>
-        </div>
-        <div class="card locked" onclick="alert('🔒 هذا الدرس غير متاح حالياً\n\nسيتم فتحه قريباً!');" style="opacity:0.5;filter:grayscale(0.7);cursor:pointer;position:relative;">
-            <div class="card-icon">🔴</div>
-            <h3 class="card-title">Dysfonctionnements immunitaires</h3>
-            <p class="card-description">الحساسية والإيدز</p>
-            <div style="position:absolute;top:15px;right:15px;font-size:24px;">🔒</div>
-        </div>
-        <div class="card locked" onclick="alert('🔒 هذا الدرس غير متاح حالياً\n\nسيتم فتحه قريباً!');" style="opacity:0.5;filter:grayscale(0.7);cursor:pointer;position:relative;">
-            <div class="card-icon">💉</div>
-            <h3 class="card-title">La transfusion sanguine</h3>
-            <p class="card-description">فصائل الدم ونقل الدم</p>
-            <div style="position:absolute;top:15px;right:15px;font-size:24px;">🔒</div>
-        </div>
-    </div>
-</section>
 
 <!-- 4. Lesson Details -->
 <section id="lessonDetails" class="page">
-    <button class="back-btn" onclick="navigateTo('lessons')">→ العودة للدروس</button>
+    <button class="back-btn" onclick="backFrom('dashboard')">→ الرجوع</button>
     <h2 id="lessonTitle" style="margin-bottom:25px;font-size:28px;"></h2>
     <div class="cards-grid" id="lessonParagraphs"></div>
 </section>
 
-<!-- 5. Tests -->
-<section id="tests" class="page">
-    <h2 style="margin-top:0;margin-bottom:30px;font-size:28px;">✍️ اختبر نفسك</h2>
-    <div class="cards-grid">
-        <div class="card" onclick="navigateTo('knowledgeTests')">
-            <div class="card-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb);">📝</div>
-            <h3 class="card-title">اختبارات معرفية</h3>
-            <p class="card-description">اختبر معرفتك النظرية في 3 مستويات</p>
-        </div>
-        <div class="card" onclick="navigateTo('skillTests')">
-            <div class="card-icon" style="background:linear-gradient(135deg,#10b981,#059669);">🎯</div>
-            <h3 class="card-title">اختبارات مهارية</h3>
-            <p class="card-description">اختبر قدرتك على التطبيق العملي</p>
-        </div>
-        <div class="card" onclick="navigateTo('levelsScreen')">
-            <div class="card-icon" style="background:linear-gradient(135deg,#f97316,#ea580c);">🎮</div>
-            <h3 class="card-title">ألعاب تربوية</h3>
-            <p class="card-description">تعلم وتسلى في نفس الوقت</p>
-        </div>
-    </div>
-</section>
 
-<!-- 6. Knowledge Tests -->
-<section id="knowledgeTests" class="page">
-    <button class="back-btn" onclick="navigateTo('tests')">→ الرجوع</button>
-    <h2 style="margin-top:0;margin-bottom:30px;font-size:28px;">📝 اختبارات معرفية</h2>
-    <div style="max-width:900px;margin:0 auto;">
-        <div class="cards-grid">
-            <div class="card" onclick="navigateTo('quizRelation')">
-                <div class="card-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">🧠</div>
-                <h3 class="card-title">Les fonctions de relation</h3>
-                <p class="card-description">الجهاز العصبي والعضلي<br>3 مستويات متاحة</p>
-            </div>
-            <div class="card" onclick="navigateTo('quizImmunology')">
-                <div class="card-icon" style="background:linear-gradient(135deg,#10b981,#059669);">🛡️</div>
-                <h3 class="card-title">Immunologie</h3>
-                <p class="card-description">جهاز المناعة<br>المستوى السهل متاح</p>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- 7. Quiz Relation Levels -->
 <section id="quizRelation" class="page">
-    <button class="back-btn" onclick="navigateTo('knowledgeTests')">→ الرجوع</button>
+    <button class="back-btn" onclick="backFrom('dashboard')">→ الرجوع</button>
     <h2 style="margin-top:0;margin-bottom:30px;font-size:28px;">🧠 Les fonctions de relation</h2>
     <div style="max-width:900px;margin:0 auto;">
         <div class="cards-grid">
@@ -337,7 +211,7 @@
 
 <!-- 8. Quiz Immunology Levels -->
 <section id="quizImmunology" class="page">
-    <button class="back-btn" onclick="navigateTo('knowledgeTests')">→ الرجوع</button>
+    <button class="back-btn" onclick="backFrom('dashboard')">→ الرجوع</button>
     <h2 style="margin-top:0;margin-bottom:30px;font-size:28px;">🛡️ Immunologie</h2>
     <div style="max-width:900px;margin:0 auto;">
         <div class="cards-grid">
@@ -364,7 +238,7 @@
 
 <!-- 9. Skill Tests -->
 <section id="skillTests" class="page">
-    <button class="back-btn" onclick="navigateTo('tests')">→ الرجوع</button>
+    <button class="back-btn" onclick="backFrom('dashboard')">→ الرجوع</button>
     <h2 style="margin-top:0;margin-bottom:30px;font-size:28px;">🎯 اختبارات مهارية</h2>
     <div style="max-width:900px;margin:0 auto;">
         <div class="cards-grid">
@@ -427,154 +301,6 @@
     </div>
 </section>
 
-<!-- 12. Exercises -->
-<section id="exercises" class="page">
-    <h2 style="margin-top:0;margin-bottom:35px;font-size:28px;">📝 تمارين</h2>
-
-    <!-- Les fonctions de relation -->
-    <div style="background:rgba(59,130,246,0.08);border:2px solid rgba(59,130,246,0.2);border-radius:18px;padding:30px;margin-bottom:25px;transition:0.3s;" onmouseover="this.style.borderColor='rgba(59,130,246,0.4)'" onmouseout="this.style.borderColor='rgba(59,130,246,0.2)'">
-        <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleExerciseSection('fonctions')">
-            <div style="display:flex;align-items:center;gap:18px;">
-                <div style="width:65px;height:65px;background:linear-gradient(135deg,#3b82f6,#2563eb);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(59,130,246,0.3);">🧠</div>
-                <div>
-                    <h3 style="font-size:26px;font-weight:800;margin:0 0 8px;color:white;">Les fonctions de relation</h3>
-                    <p style="font-size:15px;color:rgba(255,255,255,0.6);margin:0;">12 séries d'exercices • جاهزة للتحميل</p>
-                </div>
-            </div>
-            <div id="fonctionsArrow" style="font-size:28px;color:rgba(255,255,255,0.4);transition:transform 0.3s;">▼</div>
-        </div>
-        <div id="fonctionsContent" style="display:none;margin-top:28px;padding-top:25px;border-top:2px solid rgba(59,130,246,0.15);">
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;">
-                <a href="pdfs/fonctions_relation/serie_1.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 1</a>
-                <a href="pdfs/fonctions_relation/serie_2.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 2</a>
-                <a href="pdfs/fonctions_relation/serie_3.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 3</a>
-                <a href="pdfs/fonctions_relation/serie_4.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 4</a>
-                <a href="pdfs/fonctions_relation/serie_6.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 5</a>
-                <a href="pdfs/fonctions_relation/serie_7.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 6</a>
-                <a href="pdfs/fonctions_relation/serie_8.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 7</a>
-                <a href="pdfs/fonctions_relation/serie_10.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 8</a>
-                <a href="pdfs/fonctions_relation/serie_11.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 9</a>
-                <a href="pdfs/fonctions_relation/serie_12.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 10</a>
-                <a href="pdfs/fonctions_relation/serie_13.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 11</a>
-                <a href="pdfs/fonctions_relation/serie_16.pdf" target="_blank" style="padding:16px;background:rgba(59,130,246,0.15);border:2px solid rgba(59,130,246,0.4);border-radius:12px;text-align:center;color:white;text-decoration:none;font-weight:600;transition:0.3s;display:block;" onmouseover="this.style.background='rgba(59,130,246,0.25)'" onmouseout="this.style.background='rgba(59,130,246,0.15)'">📄 Série 12</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Immunologie -->
-    <div style="background:rgba(16,185,129,0.08);border:2px solid rgba(16,185,129,0.2);border-radius:18px;padding:30px;margin-bottom:25px;transition:0.3s;" onmouseover="this.style.borderColor='rgba(16,185,129,0.4)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.2)'">
-        <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleExerciseSection('immunologie')">
-            <div style="display:flex;align-items:center;gap:18px;">
-                <div style="width:65px;height:65px;background:linear-gradient(135deg,#10b981,#059669);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(16,185,129,0.3);">🛡️</div>
-                <div>
-                    <h3 style="font-size:26px;font-weight:800;margin:0 0 8px;color:white;">Immunologie</h3>
-                    <p style="font-size:15px;color:rgba(255,255,255,0.6);margin:0;">20 séries d'exercices • سيضاف قريباً</p>
-                </div>
-            </div>
-            <div id="immunologieArrow" style="font-size:28px;color:rgba(255,255,255,0.4);transition:transform 0.3s;">▼</div>
-        </div>
-        <div id="immunologieContent" style="display:none;margin-top:28px;padding-top:25px;border-top:2px solid rgba(16,185,129,0.15);">
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;">
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 1</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 2</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 3</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 4</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 5</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 6</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 7</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 8</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 9</div>
-                <div style="padding:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-align:center;color:rgba(255,255,255,0.5);cursor:not-allowed;">📄 Série 10</div>
-            </div>
-            <div style="margin-top:20px;padding:15px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:10px;text-align:center;">
-                <span style="color:rgba(251,191,36,0.9);font-size:14px;">⚠️ الملفات ستضاف قريباً</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Les examens régionaux -->
-    <div style="background:rgba(168,85,247,0.08);border:2px solid rgba(168,85,247,0.2);border-radius:18px;padding:30px;transition:0.3s;" onmouseover="this.style.borderColor='rgba(168,85,247,0.4)'" onmouseout="this.style.borderColor='rgba(168,85,247,0.2)'">
-        <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleExerciseSection('exams')">
-            <div style="display:flex;align-items:center;gap:18px;">
-                <div style="width:65px;height:65px;background:linear-gradient(135deg,#a855f7,#9333ea);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px rgba(168,85,247,0.3);">🎓</div>
-                <div>
-                    <h3 style="font-size:26px;font-weight:800;margin:0 0 8px;color:white;">Les examens régionaux</h3>
-                    <p style="font-size:15px;color:rgba(255,255,255,0.6);margin:0;">27 examens • 2023-2025</p>
-                </div>
-            </div>
-            <div id="examsArrow" style="font-size:28px;color:rgba(255,255,255,0.4);transition:transform 0.3s;">▼</div>
-        </div>
-        <div id="examsContent" style="display:none;margin-top:28px;padding-top:25px;border-top:2px solid rgba(168,85,247,0.15);">
-            <!-- 2025 -->
-            <div style="margin-bottom:30px;">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;cursor:pointer;" onclick="toggleYearSection('2025')">
-                    <h4 style="font-size:20px;font-weight:700;margin:0;color:rgba(168,85,247,0.9);">📅 2025</h4>
-                    <span style="font-size:13px;color:rgba(255,255,255,0.5);">(8 examens disponibles / 12 total)</span>
-                    <div id="year2025Arrow" style="font-size:20px;color:rgba(255,255,255,0.4);transition:transform 0.3s;margin-left:auto;">▼</div>
-                </div>
-                <div id="year2025Content" style="display:none;padding-left:20px;">
-                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
-                        <a href="pdfs/exams/2025/Casablanca_statte_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Casablanca-Settat</a>
-                        <a href="pdfs/exams/2025/Rabat_Sale_Kénitra_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Rabat-Salé-Kénitra</a>
-                        <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.5);cursor:not-allowed;font-size:14px;">📄 Fès-Meknès</div>
-                        <a href="pdfs/exams/2025/Marrakech_safi_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Marrakech-Safi</a>
-                        <a href="pdfs/exams/2025/Oriental_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 L'Oriental</a>
-                        <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.5);cursor:not-allowed;font-size:14px;">📄 Tanger-Tétouan-Al Hoceïma</div>
-                        <a href="pdfs/exams/2025/Drâa_Tafilalet_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Drâa-Tafilalet</a>
-                        <a href="pdfs/exams/2025/Souss_Massa_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Souss-Massa</a>
-                        <a href="pdfs/exams/2025/Laâyoune_Sakia_ElHamra_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Laâyoune-Sakia El Hamra</a>
-                        <a href="pdfs/exams/2025/Béni_Mellal_Khénifra_2025.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Béni Mellal-Khénifra</a>
-                    </div>
-                </div>
-            </div>
-            <!-- 2024 -->
-            <div style="margin-bottom:30px;">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;cursor:pointer;" onclick="toggleYearSection('2024')">
-                    <h4 style="font-size:20px;font-weight:700;margin:0;color:rgba(168,85,247,0.9);">📅 2024</h4>
-                    <span style="font-size:13px;color:rgba(255,255,255,0.5);">(9 examens disponibles / 12 total)</span>
-                    <div id="year2024Arrow" style="font-size:20px;color:rgba(255,255,255,0.4);transition:transform 0.3s;margin-left:auto;">▼</div>
-                </div>
-                <div id="year2024Content" style="display:none;padding-left:20px;">
-                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
-                        <a href="pdfs/exams/2024/Casablanca_statte_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Casablanca-Settat</a>
-                        <a href="pdfs/exams/2024/Rabat_Sale_Kénitra_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Rabat-Salé-Kénitra</a>
-                        <a href="pdfs/exams/2024/Fès_Meknès_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Fès-Meknès</a>
-                        <a href="pdfs/exams/2024/Marrakech_Safi_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Marrakech-Safi</a>
-                        <a href="pdfs/exams/2024/ORIENTAL_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 L'Oriental</a>
-                        <a href="pdfs/exams/2024/Tanger_Tetouan_AlHoceima_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Tanger-Tétouan-Al Hoceïma</a>
-                        <a href="pdfs/exams/2024/Souss_Massa_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Souss-Massa</a>
-                        <a href="pdfs/exams/2024/Dakhla-Oued Ed-Dahab_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Dakhla-Oued Ed-Dahab</a>
-                        <a href="pdfs/exams/2024/Béni_Mellal_Khénifra_2024.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Béni Mellal-Khénifra</a>
-                    </div>
-                </div>
-            </div>
-            <!-- 2023 -->
-            <div>
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;cursor:pointer;" onclick="toggleYearSection('2023')">
-                    <h4 style="font-size:20px;font-weight:700;margin:0;color:rgba(168,85,247,0.9);">📅 2023</h4>
-                    <span style="font-size:13px;color:rgba(255,255,255,0.5);">(10 examens disponibles / 12 total)</span>
-                    <div id="year2023Arrow" style="font-size:20px;color:rgba(255,255,255,0.4);transition:transform 0.3s;margin-left:auto;">▼</div>
-                </div>
-                <div id="year2023Content" style="display:none;padding-left:20px;">
-                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
-                        <a href="pdfs/exams/2023/Casablanca_Settat_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Casablanca-Settat</a>
-                        <a href="pdfs/exams/2023/Rabat_Sale_Kénitra_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Rabat-Salé-Kénitra</a>
-                        <a href="pdfs/exams/2023/Fès_Meknès_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Fès-Meknès</a>
-                        <a href="pdfs/exams/2023/Marrakech_safi_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Marrakech-Safi</a>
-                        <a href="pdfs/exams/2023/Oriental_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 L'Oriental</a>
-                        <a href="pdfs/exams/2023/Tanger_Tetouan_AlHoceima_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Tanger-Tétouan-Al Hoceïma</a>
-                        <a href="pdfs/exams/2023/Drâa_Tafilalet_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Drâa-Tafilalet</a>
-                        <a href="pdfs/exams/2023/Souss_Massa_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Souss-Massa</a>
-                        <a href="pdfs/exams/2023/Guelmim_Oued_Noun_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Guelmim-Oued Noun</a>
-                        <a href="pdfs/exams/2023/Béni_Mellal_Khénifra_2023.pdf" target="_blank" style="padding:14px;background:rgba(168,85,247,0.15);border:2px solid rgba(168,85,247,0.4);border-radius:10px;color:white;text-decoration:none;font-size:14px;font-weight:600;display:block;transition:0.3s;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">📄 Béni Mellal-Khénifra</a>
-                        <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.5);cursor:not-allowed;font-size:14px;">📄 Laâyoune-Sakia El Hamra</div>
-                        <div style="padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.5);cursor:not-allowed;font-size:14px;">📄 Dakhla-Oued Ed-Dahab</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- 13. Videos -->
 <section id="videos" class="page">
@@ -588,9 +314,9 @@
 
 <!-- 14. Levels Selection -->
 <section id="levelsScreen" class="page">
-    <button class="back-btn" onclick="navigateTo('tests')">→ الرجوع</button>
+    <button class="back-btn" onclick="backFrom('dashboard')">→ الرجوع</button>
     <div style="text-align:center;margin-bottom:25px;">
-        <button class="btn btn-primary" onclick="showLeaderboard()" style="padding:12px 25px;">🏆 لائحة المتصدرين</button>
+        <button class="btn btn-primary" onclick="_lbFrom='levels';showLeaderboard()" style="padding:12px 25px;">🏆 لائحة المتصدرين</button>
     </div>
     <h2 style="font-size:32px;font-weight:800;text-align:center;margin-bottom:30px;">اختر المستوى</h2>
     <div class="levels-grid" id="levelsGrid"></div>
@@ -624,11 +350,26 @@
 
 <!-- 16. Leaderboard Screen -->
 <section id="leaderboardScreen" class="page">
-    <button class="back-btn" onclick="navigateTo('levelsScreen')">→ الرجوع</button>
+    <button class="back-btn" onclick="backFromLeaderboard()">→ الرجوع</button>
     <div class="leaderboard">
         <h2 class="leaderboard-title">🏆 لائحة المتصدرين</h2>
         <div id="leaderboardList"></div>
     </div>
+</section>
+
+<section id="levelPage" class="page">
+    <button class="back-btn" onclick="navigateTo('dashboard')">→ الرئيسية</button>
+    <div id="levelBody"></div>
+</section>
+
+<section id="unitPage" class="page">
+    <button class="back-btn" onclick="openLevel(catalogCtx.level, catalogCtx.sem)">→ الرجوع</button>
+    <div id="unitBody"></div>
+</section>
+
+<section id="examsPage" class="page">
+    <button class="back-btn" onclick="openLevel(catalogCtx.level, catalogCtx.sem)">→ الرجوع</button>
+    <div id="examsBody"></div>
 </section>
 
 <section id="teacherDashboard" class="page">
@@ -669,6 +410,8 @@
 <!-- Scripts: data first, then app, then quiz, then game -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="js/data.js"></script>
+<script src="js/curriculum.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/teacher.js"></script>
 <script src="js/app.js"></script>
