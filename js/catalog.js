@@ -66,11 +66,18 @@ function renderDashboard() {
 }
 
 // ---------- صفحة المستوى ----------
+// أول دورة فيها محتوى متاح (حتى لا يبدأ التلميذ بدورة فارغة)
+function defaultSemester(lv) {
+    const s = lv.semesters.find(sm => sm.units.some(u => !u.soon &&
+        ((u.lessons || []).some(l => !l.locked) || u.quiz || u.game || (u.series || []).length)));
+    return s ? s.n : 1;
+}
+
 function openLevel(id, sem) {
     const lv = LEVELS.find(l => l.id === id);
     if (!lv) return;
     catalogCtx.level = id;
-    catalogCtx.sem = sem || 1;
+    catalogCtx.sem = sem || defaultSemester(lv);
     catalogCtx.unit = null;
     renderLevelPage();
     navigateTo('levelPage');

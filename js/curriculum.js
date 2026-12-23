@@ -244,6 +244,49 @@ const LEVELS = [
     "n": 1,
     "units": [
      {
+      "id": "3apic-nutrition",
+      "icon": "🍎",
+      "fr": "Les fonctions de nutrition chez l'Homme",
+      "ar": "وظائف التغذية عند الإنسان والتربية الغذائية",
+      "lessons": [
+       {
+        "icon": "🥗",
+        "fr": "L'éducation nutritionnelle",
+        "ar": "التربية الغذائية",
+        "locked": true
+       },
+       {
+        "icon": "🍽️",
+        "fr": "La digestion et l'absorption",
+        "ar": "الهضم والامتصاص",
+        "locked": true
+       },
+       {
+        "icon": "🫁",
+        "fr": "La respiration chez l'Homme",
+        "ar": "التنفس عند الإنسان",
+        "locked": true
+       },
+       {
+        "icon": "🩸",
+        "fr": "Le sang et la circulation sanguine",
+        "ar": "الدم والدوران الدموي",
+        "locked": true
+       },
+       {
+        "icon": "💧",
+        "fr": "L'excrétion urinaire",
+        "ar": "الإبراز البولي",
+        "locked": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "units": [
+     {
       "id": "3apic-relation",
       "icon": "🧠",
       "fr": "Les fonctions de relation",
@@ -321,12 +364,7 @@ const LEVELS = [
         "file": "pdfs/fonctions_relation/serie_16.pdf"
        }
       ]
-     }
-    ]
-   },
-   {
-    "n": 2,
-    "units": [
+     },
      {
       "id": "3apic-immuno",
       "icon": "🛡️",
@@ -352,9 +390,21 @@ const LEVELS = [
         "locked": true
        },
        {
+        "icon": "🧪",
+        "fr": "Le renforcement de la réponse immunitaire",
+        "ar": "طرق تدعيم الاستجابة المناعية",
+        "locked": true
+       },
+       {
         "icon": "💉",
         "fr": "La transfusion sanguine",
         "ar": "فصائل الدم ونقل الدم",
+        "locked": true
+       },
+       {
+        "icon": "❤️",
+        "fr": "La santé du corps",
+        "ar": "صحة الجسم",
         "locked": true
        }
       ],
