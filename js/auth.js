@@ -168,6 +168,7 @@ function resetAuthScreen() {
     document.getElementById('authCodeConfirm').value = '';
     document.getElementById('userNameDisplay').style.display = 'none';
     gameState.playerName = 'Player';
+    if (typeof resetCatalogContext === 'function') resetCatalogContext();
     if (typeof hideTeacher === 'function') hideTeacher();
     document.getElementById('changeCodeNavItem').style.display = 'none';
     closeChangeCode();
