@@ -8,7 +8,7 @@ const EMAIL_DOMAIN = 'hepta.svt';
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 const RESERVED_NAMES = ['admin','administrator','administrateur','prof','professeur','teacher','hepta','heptasvt','hepta_svt','svt','moderator','support','abdo'];
 const MIN_CODE_LENGTH = 6;
-const PROGRESS_KEYS = ['heptaGameProgress','quiz_easy_best','quiz_medium_best','quiz_hard_best','quiz_medium_unlocked','quiz_hard_unlocked','heptaLeaderboard'];
+const PROGRESS_KEYS = ['heptaGameProgress','quiz_easy_best','quiz_medium_best','quiz_hard_best','quiz_medium_unlocked','quiz_hard_unlocked','heptaLeaderboard','heptaLearn'];
 
 const sb = (window.supabase && window.supabase.createClient)
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -216,6 +216,7 @@ function applyProgressLocally(p) {
     clearLocalProgress();
     if (!p) return;
     if (p.game && Object.keys(p.game).length) localStorage.setItem('heptaGameProgress', JSON.stringify(p.game));
+    if (p.learn && p.learn.lessons) localStorage.setItem('heptaLearn', JSON.stringify(p.learn));
     const q = p.quiz || {};
     ['easy', 'medium', 'hard'].forEach(l => {
         if (q[l + '_best']) localStorage.setItem(`quiz_${l}_best`, String(q[l + '_best']));
@@ -234,7 +235,8 @@ function collectLocalProgress() {
     });
     if (localStorage.getItem('quiz_medium_unlocked') === 'true') quiz.medium_unlocked = true;
     if (localStorage.getItem('quiz_hard_unlocked') === 'true') quiz.hard_unlocked = true;
-    return { game: game || {}, quiz };
+    const learn = (typeof loadLearn === 'function') ? loadLearn() : {};
+    return { game: game || {}, quiz, learn };
 }
 
 function mergeProgress(a, b) {
@@ -257,7 +259,20 @@ function mergeProgress(a, b) {
         if (v) quiz[k] = v;
     });
     ['medium_unlocked', 'hard_unlocked'].forEach(k => { if (qa[k] || qb[k]) quiz[k] = true; });
-    return { game, quiz };
+    return { game, quiz, learn: mergeLearn(a.learn, b.learn) };
+}
+
+function mergeLearn(a, b) {
+    a = a || {}; b = b || {};
+    const lessons = {};
+    new Set([...Object.keys(a.lessons || {}), ...Object.keys(b.lessons || {})]).forEach(id => {
+        const x = (a.lessons || {})[id] || {}, y = (b.lessons || {})[id] || {};
+        const done = [...new Set([...(x.done || []), ...(y.done || [])])].sort((m, n) => m - n);
+        lessons[id] = { done, checks: Object.assign({}, y.checks || {}, x.checks || {}) };
+    });
+    const sa = a.streak || { last: '', n: 0 }, sb2 = b.streak || { last: '', n: 0 };
+    const streak = (sa.last > sb2.last) ? sa : (sb2.last > sa.last ? sb2 : ((sa.n || 0) >= (sb2.n || 0) ? sa : sb2));
+    return { lessons, xp: Math.max(a.xp || 0, b.xp || 0), streak, last: a.last || b.last || null };
 }
 
 async function pushProgress() {

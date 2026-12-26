@@ -3,43 +3,6 @@
 // ========================================
 
 // ---------- 1. بيانات الدروس ----------
-const lessonsData = {
-    nervous: {
-        title: '🧠 Le système nerveux',
-        paragraphs: [
-            { title: "L'organisation", image: 'assets/images/nervous_1.jpg' },
-            { title: 'La sensibilité consciente', image: 'assets/images/nervous_2.jpg' },
-            { title: 'La motricité volontaire', image: 'assets/images/nervous_3.jpg' },
-            { title: 'Motricité involontaire', image: 'assets/images/nervous_4.jpg' },
-            { title: 'Hygiène', image: 'assets/images/nervous_5.jpg' }
-        ]
-    },
-    muscular: {
-        title: '💪 Le système musculaire',
-        paragraphs: [
-            { title: 'Rôle du muscle', image: 'assets/images/muscular_1.jpg' },
-            { title: 'Structure', image: 'assets/images/muscular_2.jpg' },
-            { title: 'Besoins', image: 'assets/images/muscular_3.jpg' }
-        ]
-    },
-    immune: {
-        title: '🛡️ Le système immunitaire',
-        paragraphs: [
-            { title: 'Immunité naturelle', image: 'assets/images/immune_1.jpg' },
-            { title: 'Immunité spécifique', image: 'assets/images/immune_2.jpg' },
-            { title: 'Organes lymphoïdes', image: 'assets/images/immune_3.jpg' },
-            { title: 'Renforcement', image: 'assets/images/immune_4.jpg' }
-        ]
-    },
-    dysfunction: {
-        title: '🔴 Dysfonctionnements immunitaires',
-        paragraphs: [
-            { title: 'Allergies', image: 'assets/images/dysfunction_1.jpg' },
-            { title: 'SIDA', image: 'assets/images/dysfunction_2.jpg' }
-        ]
-    }
-};
-
 // ---------- 2. بيانات اللعبة (10 مستويات) ----------
 const levelsData = [
     // المستوى 1: L'organisation du système nerveux

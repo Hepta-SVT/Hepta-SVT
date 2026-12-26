@@ -21,6 +21,7 @@ function isValidName(name) {
 // ---------- 1. تتبع النشاط (يُحفظ في Supabase عبر js/auth.js) ----------
 function trackActivity(section, level = '', result = '') {
     if (typeof logActivity === 'function') logActivity(section, level, result);
+    if (typeof touchStreak === 'function') touchStreak();
 }
 
 // ---------- 2. حفظ واسترجاع البيانات ----------
@@ -169,7 +170,7 @@ function navigateTo(page) {
     if (page === 'levelsScreen') renderLevels();
     if (page === 'knowledgeTests' || page === 'quizRelation') updateQuizLocks();
     if (page === 'teacherDashboard' && typeof loadTeacherDashboard === 'function') loadTeacherDashboard();
-    if (page === 'dashboard' && typeof renderDashboard === 'function') { catalogCtx.unit = null; renderDashboard(); }
+    if (page === 'dashboard' && typeof renderDashboard === 'function') { catalogCtx.unit = null; renderDashboard(); if (typeof renderProgressCard === 'function') renderProgressCard(); }
 
     if (page === 'dashboard') {
         setTimeout(() => initCardRotation(), 100);
@@ -179,38 +180,6 @@ function navigateTo(page) {
 }
 
 // ---------- 9. الدروس ----------
-function openLesson(key) {
-    const lesson = lessonsData[key];
-    document.getElementById('lessonTitle').textContent = lesson.title;
-    trackActivity('Résumés', lesson.title, 'Consulté');
-
-    const container = document.getElementById('lessonParagraphs');
-    container.innerHTML = '';
-    lesson.paragraphs.forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.onclick = () => showImage(p.image, p.title);
-        card.innerHTML = `
-            <div class="card-icon">📄</div>
-            <h4 class="card-title">${p.title}</h4>
-        `;
-        container.appendChild(card);
-    });
-    navigateTo('lessonDetails');
-}
-
-function showImage(path, title = '') {
-    const popup = document.createElement('div');
-    popup.className = 'popup active';
-    popup.innerHTML = `
-        <div class="popup-content">
-            <button class="popup-close" onclick="this.parentElement.parentElement.remove()" aria-label="إغلاق">✖</button>
-            <img class="popup-img" src="${path}" alt="${sanitizeHTML(title)}" onerror="alert('خطأ في تحميل الصورة')">
-        </div>
-    `;
-    document.body.appendChild(popup);
-}
-
 // ---------- 10. نظام قفل الاختبارات ----------
 function updateQuizLocks() {
     const mediumUnlocked = localStorage.getItem('quiz_medium_unlocked') === 'true';

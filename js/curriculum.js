@@ -296,13 +296,13 @@ const LEVELS = [
         "icon": "🧠",
         "fr": "Le système nerveux",
         "ar": "دراسة شاملة للجهاز العصبي",
-        "open": "openLesson('nervous')"
+        "open": "openSummary('nervous')"
        },
        {
         "icon": "💪",
         "fr": "Le système musculaire",
         "ar": "تعرف على دور العضلات",
-        "open": "openLesson('muscular')"
+        "open": "openSummary('muscular')"
        }
       ],
       "quiz": {
@@ -375,19 +375,19 @@ const LEVELS = [
         "icon": "🦠",
         "fr": "Les microbes",
         "ar": "عالم الكائنات الدقيقة",
-        "open": "showImage('assets/images/microbes.jpg', 'Les microbes')"
+        "open": "openSummary('microbes')"
        },
        {
         "icon": "🛡️",
         "fr": "Le système immunitaire",
         "ar": "المناعة الطبيعية والمكتسبة",
-        "locked": true
+        "open": "openSummary('immune')"
        },
        {
         "icon": "🔴",
         "fr": "Dysfonctionnements immunitaires",
         "ar": "الحساسية والإيدز",
-        "locked": true
+        "open": "openSummary('dysfunction')"
        },
        {
         "icon": "🧪",
@@ -399,7 +399,7 @@ const LEVELS = [
         "icon": "💉",
         "fr": "La transfusion sanguine",
         "ar": "فصائل الدم ونقل الدم",
-        "locked": true
+        "open": "openSummary('transfusion')"
        },
        {
         "icon": "❤️",
