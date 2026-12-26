@@ -170,7 +170,7 @@ function navigateTo(page) {
     if (page === 'levelsScreen') renderLevels();
     if (page === 'knowledgeTests' || page === 'quizRelation') updateQuizLocks();
     if (page === 'teacherDashboard' && typeof loadTeacherDashboard === 'function') loadTeacherDashboard();
-    if (page === 'dashboard' && typeof renderDashboard === 'function') { catalogCtx.unit = null; renderDashboard(); }
+    if (page === 'dashboard' && typeof renderDashboard === 'function') { catalogCtx.unit = null; renderDashboard(); if (typeof renderProgressCard === 'function') renderProgressCard(); }
 
     if (page === 'dashboard') {
         setTimeout(() => initCardRotation(), 100);
